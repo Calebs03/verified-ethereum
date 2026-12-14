@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM duplex observe-to-sample binding boundary: exact sample dichotomy, pi-independence iff ground, single-use challenge",
+  "claim": "In a core-Lean transcription of the credited leanVM duplex transcript model (leanEthereum/leanVM@d3228718 Transcript.lean L38-95), Contribution.result proves with 0 hypotheses for every permutation and sponge: (1) a ground challenge is sampled verbatim with state and pending queue untouched and no permutation; (2) an unground sample is exactly challengeOf (pi (duplexInput sp)) with the queue cleared, factoring through duplexInput alone; (3) sharp dichotomy: the sampled challenge is independent of pi iff a challenge is ground; (4) absorb preserves the ground flag, permutes first iff pending.length = 4, and otherwise appends the exact lane block [x.1, x.2, 0, 1] (tag dsObserve) to pendingLanes; (5) observe-then-sample from an unground sponge yields exactly challengeOf (pi (duplexInput (absorb pi sp x dsObserve))); (6) a second consecutive sample always permutes (ground challenges are single-use).",
+  "novelty": "Credited grind-validity characterizes acceptance and sample consumption from the seed; absorbNonce-exact characterizes the grind step; duplexInput/pendingLanes lane layouts are covered by open PRs #1403/#1552. None states the binding boundary as an iff: pi-independence of the sampled challenge holds exactly in the ground case and fails for every unground sponge, packaged with the exact observe-then-sample challenge form, the full-queue dichotomy for absorption, and single-use of ground challenges over all starting sponges.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/verified-ethereum credited grind-validity (acceptance iff grind discipline WF)",
+      "relationship": "Proves sample consumes the ground challenge from the seed; this result adds the pi-independence iff over all sponges, observe-then-sample exact form and single-use, which grind-validity does not state."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum credited leanvm-absorbnonce-grind-step-exact",
+      "relationship": "Exact grind (nonce) step with full-queue dichotomy; this bundle is the observe/sample side: when an observed scalar is bound into the next sampled challenge, not the PoW lane or nonce block."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum open PR #1403 duplexInput exact and #1552 pendingLanes wire layout",
+      "relationship": "Lane-layout exactness of duplexInput/pendingLanes only; no sample dichotomy, pi-independence criterion or observe-to-sample binding statement."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum credited eip8504-zero-hash-forward-compat (Target 1)",
+      "relationship": "EIP-8504 zero-hash substitution already credited, which is why this candidate targets the duplex binding boundary instead of the 8504 dual-view angle."
+    }
+  ],
+  "research_direction": "leanVM duplex Fiat-Shamir transcript conformance: exact boundary at which observed scalars bind into sampled challenges.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/formal/Statement/Verifier/Transcript.lean",
+        "title": "leanVM Statement Verifier Transcript.lean at d3228718",
+        "relationship": "Pinned upstream definitions transcribed: sponge, duplex, absorb, squeeze and the ground-challenge discipline, as restated in credited pr-7/pr-9 bundles.",
+        "priority_evidence": "Transcript.lean L38-95 sponge operations; squeeze returns a waiting ground challenge without permuting and duplexes otherwise.",
+        "authors": [
+          "leanEthereum"
+        ]
+      }
+    ],
+    "discovery_basis": "Re-scanned credited submissions and open PR titles on verified-ethereum 2026-12-14: EIP-8504 zero-hash dual-view already credited (eip8504-zero-hash-forward-compat), duplex splice/barrier credited three times, grind first-failure prepared as candidate 1 (open #1394 adjacent). Observe-to-sample binding boundary and pi-independence iff not found."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-duplex-observe-sample-binding-boundary.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-duplex-observe-sample-binding-boundary.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2D6BDce3D4d0Dd07e9A4680180B24F7eD887116a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Transcribed the credited duplex model core-only, stated and proved the observe-to-sample binding boundary package, verified locally with Lean 4.36.0 (axioms propext, Classical.choice, Quot.sound)."
+  },
+  "limitations": "About the transcribed Lean definitions only, not leanVM Rust or Ethereum specification; proof-of-work predicate, stream and Merkle openings are not modelled, matching the credited model. No credited dependencies are reused; definitions are restated core-only. Pi-independence is over all permutations of the lane-carrier state, not a cryptographic independence claim."
+}
