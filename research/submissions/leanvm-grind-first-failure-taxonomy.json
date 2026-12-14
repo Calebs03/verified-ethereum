@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM duplex grind discipline: exact first-failure taxonomy, unique split, sample-only repair",
+  "claim": "In a core-Lean transcription of the credited leanVM duplex transcript model (leanEthereum/leanVM@d3228718 Transcript.lean L38-95, L261-290), Contribution.result proves with 0 hypotheses for every permutation and starting sponge: (1) a step fails iff it absorbs (.observe/.grind) while a grind challenge is ground, .sample never fails; (2) an accepted step ends ground iff it is .grind; (3) run acceptance iff the two-state grind automaton WF accepts, independent of pending queue and permutation; (4) every rejected run has a unique first-failure split pre ++ op :: post with pre accepted into a ground sponge and op absorbing; (5) failure is absorbing under append; (6) [grind,observe] is minimal rejected and .sample is the unique one-operation repair.",
+  "novelty": "Credited pr-7/pr-9 characterize absorbed-stream recovery and normalize ambiguity; grind-validity characterizes acceptance via WF. None gives the first-failure decomposition: uniqueness of the failing split, precedence (sample never first-fails), failure absorption under append, and the unique one-operation repair, packaged as one exact taxonomy over all starting sponges and permutations.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/verified-ethereum credited pr-9 goalt3-duplex-normal-form (GoalT3 normalize characterization)",
+      "relationship": "Same credited duplex model and normalize ambiguity iff; this result instead classifies rejection: first-failure split uniqueness and repair, which GoalT3 does not state."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum credited grind-validity (acceptance iff grind discipline WF)",
+      "relationship": "Closest prior art: it proves acceptance iff WF from the seed. This bundle extends to every starting sponge/permutation and adds unique first-failure decomposition, append absorption and unique sample repair."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum open PR #1475 duplex normalize separator classification",
+      "relationship": "Separator/normalize classification only; no rejection taxonomy, first-failure uniqueness or repair characterization."
+    }
+  ],
+  "research_direction": "leanVM duplex Fiat-Shamir transcript conformance: exact acceptance/rejection boundary of the grind discipline for multi-stage verifier composition.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/formal/Statement/Verifier/Transcript.lean",
+        "title": "leanVM Statement Verifier Transcript.lean at d3228718",
+        "relationship": "Pinned upstream definitions transcribed: sponge, duplex, absorb, squeeze, absorbNonce and run rejection of absorptions while a grind challenge waits.",
+        "priority_evidence": "Transcript.lean L38-95 sponge operations and L261-290 VerifierProgram.run grind discipline, as restated in credited pr-7/pr-9 bundles.",
+        "authors": [
+          "leanEthereum"
+        ]
+      }
+    ],
+    "discovery_basis": "Searched credited research submissions and open PR titles on verified-ethereum 2026-12-14 for duplex/grind/normalize/first-failure; Target 4 splice/barrier already credited three times, grind acceptance covered by grind-validity, first-failure uniqueness/repair not found."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-grind-first-failure-taxonomy.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-grind-first-failure-taxonomy.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2D6BDce3D4d0Dd07e9A4680180B24F7eD887116a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Transcribed the credited duplex model core-only, stated and proved the first-failure taxonomy package, verified locally with Lean 4.36.0 (axioms propext, Quot.sound)."
+  },
+  "limitations": "About the transcribed Lean definitions only, not leanVM Rust or Ethereum specification; proof-of-work predicate, stream and Merkle openings are not modelled, matching the credited model. No credited dependencies are reused; definitions are restated core-only."
+}
