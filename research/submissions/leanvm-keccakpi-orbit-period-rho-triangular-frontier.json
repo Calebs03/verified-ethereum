@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM Keccak pi orbit exact frontier: period 24 iff at nonzero lanes, rho offsets triangular mod 64",
+  "claim": "Directly over the pinned leanVM@1dc25498 Spec.Keccak definitions LeanVM.Parameters.keccakPi and LeanVM.Parameters.keccakRho, Contribution.result classifies the dynamics of the rho/pi lane routing exactly: (1) for every lane i<25 and every k, keccakPi^[k] i = i iff i=0 or 24 divides k, so every nonzero lane has exact period 24 and no smaller positive period; (2) the orbit entries keccakPi^[a] 1 and keccakPi^[b] 1 at distinct times a,b<24 are distinct, i.e. the 24 nonzero lanes are one orbit of lane 1; (3) the rho rotation offset met at time k<24 along that orbit is exactly the triangular number (k+1)(k+2)/2 modulo 64: keccakRho.getD (keccakPi^[k] 1) 0 = ((k+1)*(k+2)/2)%64. The proof is by the explicit orbit list, induction on iterates, and nodup injectivity, statement uses only pinned Spec.Keccak declarations (keccakPi/keccakRho definitions unchanged at 1dc25498).",
+  "novelty": "Credited leanvm-keccakpi-lane-permutation (#808) gives the explicit inverse, unique fixed lane, image list and rho bounds; credited keccak constants work (#2126) lists keccakRho verbatim; open #2069 counts distinct rho offsets. None classifies the orbit dynamics: the period-24 iff at every nonzero lane, single-orbit distinctness below the period, or the triangular-number law for rho offsets along the pi orbit. Keyword sweeps 2026-12-18: keccakPi cycle, keccakPi order, keccakRho triangular, rho offsets cycle and pi 24-cycle return no competing record (nearest #808 inverse/image).",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/verified-ethereum credited leanvm-keccakpi-lane-permutation, PR #808",
+      "relationship": "Explicit inverse, unique fixed lane 0, image list, rho length/bounds. This candidate proves the orbit period iff, single-orbit distinctness, and triangular rho law along the orbit, none of which the inverse/image characterization states."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum credited leanvm-keccak-constants-rounds-exact, PR #2126",
+      "relationship": "keccakRC/keccakRho verbatim constants and 24-round order. This candidate derives the closed triangular form of rho offsets along the keccakPi orbit instead of listing the table."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum open PR #2069 leanVM Keccak parameter conformance",
+      "relationship": "Counts 24 round constants, 25 distinct rho offsets, pi injectivity, padBlock length. This candidate is the dynamical period classification and orbitwise rho formula, not a parameter census."
+    },
+    {
+      "reference": "leanEthereum/leanVM@1dc25498 formal/Spec/Keccak.lean (keccakPi, keccakRho)",
+      "relationship": "Pinned source definitions anchored in the root statement; the orbit/period/triangular classification is new."
+    }
+  ],
+  "research_direction": "leanVM Keccak rho/pi lane routing dynamics: exact orbit period frontier and rotation-offset law along the orbit",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/1dc254984ed1ec6e8256bced8fe210871df777e2/formal/Spec/Keccak.lean",
+        "title": "leanVM Spec.Keccak at 1dc25498 (keccakPi, keccakRho)",
+        "relationship": "Pinned definitions the root statement anchors in; orbit classification proved from them.",
+        "priority_evidence": "Policy v7 verified-ethereum library table pins leanVM@1dc25498 (Spec/Security/Bridge); keccakPi/keccakRho are in formal/Spec/Keccak.lean at that commit, definitions unchanged from the prior pin.",
+        "authors": [
+          "leanEthereum"
+        ]
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-18: research-branch submissions (686 slugs) swept keccakpi/rho/orbit/cycle/triangular - only credited leanvm-keccakpi-lane-permutation; no bricks index in research tree; GitHub open+merged PR search keccakPi cycle/order, keccakRho triangular, rho offsets cycle, pi 24-cycle returned no competing record, nearest #808/#2126/#2069 distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-keccakpi-orbit-period-rho-triangular-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-keccakpi-orbit-period-rho-triangular-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2D6BDce3D4d0Dd07e9A4680180B24F7eD887116a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Classified the pinned keccakPi orbit exactly (period-24 iff, single-orbit distinctness) and proved the triangular-number law for keccakRho offsets along the orbit, by explicit orbit induction and nodup injectivity."
+  },
+  "limitations": "Lane-index dynamics of the rho/pi routing only: theta, chi, iota and the full Keccak round permutation are not classified here, and no Rust conformance or security bound is claimed. The triangular law is stated along the orbit of lane 1 for times below the period 24."
+}
